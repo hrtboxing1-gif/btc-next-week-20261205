@@ -42,6 +42,8 @@ def validate_entry(text: str) -> None:
         raise SystemExit(f"entry is {len(text)} chars, over the {MAX_CHARS} limit")
     if "\n" in text:
         raise SystemExit("entry must be a single line")
+    if text[-1] not in ".!?":
+        raise SystemExit("entry must end with sentence punctuation (. ! ?)")
 
 
 def main() -> int:
